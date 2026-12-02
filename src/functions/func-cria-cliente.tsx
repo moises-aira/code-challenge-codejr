@@ -1,18 +1,6 @@
-export class Cliente{
-    id: number;
-    nome:string;
-    idade:number;
-    status:boolean;
+import  Cliente  from "../classes/class-clientes";
 
-    constructor(id:number,nome:string,idade:number,status:boolean){
-        this.id=id;
-        this.nome=nome;
-        this.idade=idade;
-        this.status=status;
-    }
-
-}
-export function CriaClientes(){
+function CriaClientes(){
 
     function gerarNumAleatorio(min: number, max: number):number{
         return Math.floor(Math.random()* (max-min+1))+min;
@@ -98,10 +86,15 @@ export function CriaClientes(){
 
         const susa= gerarNumAleatorio(0,4);
         let vip= susa>3?true:false;
+        
 
-        listaCliente.push(new Cliente(i,nome_completo,randomIdade,vip));
+        listaCliente.push(new Cliente(i+1,nome_completo,randomIdade,vip));
+        
         
     }
 
+    return listaCliente;
+
 }
 
+export default CriaClientes
